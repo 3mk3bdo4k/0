@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة خاصة</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Tahoma', sans-serif;
+    direction: rtl;
+}
+
+/* شاشة الباسورد */
+#lockScreen {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+}
+
+#lockScreen h2 {
+    color: #c44569;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #c44569;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a83252;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+    display: none;
+}
+
+/* صفحة الرسالة */
+#messagePage {
+    display: none;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 35px;
+    border-radius: 25px;
+    max-width: 550px;
+    width: 90%;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    color: #c44569;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #333;
+}
+
+.signature {
+    margin-top: 25px;
+    text-align: left;
+    font-size: 16px;
+    color: #777;
+}
+
+.heart {
+    text-align: center;
+    font-size: 28px;
+    margin-top: 10px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة كلمة السر -->
+<div id="lockScreen">
+    <h2>🔒 رسالة خاصة</h2>
+    <p>اكتبي كلمة السر عشان تفتحي الرسالة</p>
+    <input type="password" id="password" placeholder="كلمة السر">
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+    <div id="error">كلمة السر غلط 🤍</div>
+</div>
+
+<!-- صفحة الرسالة -->
+<div id="messagePage">
+    <div class="card">
+        <h1>إلى أختي الغالية</h1>
+
+        <p>
+            يمكن ما بطلعش أتكلم كتير،  
+            بس الحقيقة إن وجودك في حياتي نعمة كبيرة قوي.
+            <br><br>
+            إنتِ أكتر من أخت،  
+            إنتِ الأمان، والدعم،  
+            والحد اللي دايمًا حاسس إن في ضهره حد فاهمه.
+            <br><br>
+            وجودك فرق، وكلامك فرق،  
+            وحاجات كتير حلوة حصلت بس علشان إنتِ موجودة.
+            <br><br>
+            حابب تفضلي دايمًا عارفة  
+            إنك غالية عندي جدًا،  
+            ومكانك في قلبي ثابت مهما الدنيا لفّت.
+        </p>
+
+        <div class="signature">
+            — أخوكي اللي بيحبك
+        </div>
+
+        <div class="heart">❤️</div>
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    const correctPassword = "1234"; // غيريها للباسورد اللي انت عايزه
+    const entered = document.getElementById("password").value;
+
+    if (entered === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("messagePage").style.display = "block";
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
